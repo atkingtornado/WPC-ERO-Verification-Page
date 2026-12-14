@@ -109,7 +109,7 @@ function App() {
         <ThemeToggle />
 
         <div className="flex items-center text-center justify-center mb-2 mt-2">
-          <Typography variant="h5" component="h2" fontWeight="bold">
+          <Typography variant="h5" component="h2" sx={{ fontWeight: "bold" }}>
             WPC ERO Verification
           </Typography>
 

@@ -11,7 +11,10 @@ import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc'
 
 import { Map, Source, Layer, useControl, FullscreenControl } from 'react-map-gl/maplibre';
+import { setWorkerUrl } from 'maplibre-gl';
 import type { IControl } from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import type * as GeoJSON from 'geojson';
 import type { AxiosResponse } from 'axios';
 import LegendControl from "mapboxgl-legend"
 import CircularProgress from '@mui/material/CircularProgress';
@@ -27,6 +30,10 @@ import { MapOverlays } from "./MapOverlays"
 import type { MenuSelection, MapViewState } from "../types"
 
 import "mapboxgl-legend/dist/style.css"
+
+// maplibre 6 is ESM-only and no longer inlines its worker, so point it at the
+// emitted worker chunk before any map is created (same as wpc-wssi).
+setWorkerUrl(maplibreWorkerUrl)
 import "maplibre-gl/dist/maplibre-gl.css";
 
 dayjs.extend(utc)
@@ -152,7 +159,7 @@ export const MapDisplay = ({ selection, mapViewState, setMapViewState, shownOver
                 <Source key={layerName+"source"} id={layerName+"source"} type="geojson" data={data}>
                   <Layer 
                     id={layerName} 
-                    metadata={mapLayerLabelConf[layerName]} 
+                    metadata={{ legend: mapLayerLabelConf[layerName] }}
                     {...mapLayerConf[layerName]}
                     beforeId={DATA_ANCHOR_LAYER_ID}
                   />

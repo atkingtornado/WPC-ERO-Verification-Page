@@ -76,7 +76,7 @@ return (
     <Paper className="p-2 relative flex items-center justify-center min-w-[200px] min-h-[200px] max-h-[calc(100vh-280px)]">
       {errMsg ? (
         <div className="p-2 flex flex-col items-center justify-center gap-2">
-          <Typography fontWeight="bold" color="error" variant="body1">
+          <Typography sx={{ fontWeight: "bold" }} color="error" variant="body1">
             {errMsg}
           </Typography>
           <ImageNotSupportedIcon fontSize="large" color="error" />

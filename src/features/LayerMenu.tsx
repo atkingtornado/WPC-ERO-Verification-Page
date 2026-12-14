@@ -68,7 +68,7 @@ const OverlayToggle = ({
   <Tooltip
     title={tooltip}
     disableInteractive
-    TransitionProps={{ timeout: { enter: 225, exit: 0 } }}
+    slotProps={{ transition: { timeout: { enter: 225, exit: 0 } } }}
   >
     <Button
       fullWidth
@@ -149,7 +149,7 @@ export const LayerMenu = ({ shownOverlays, setShownOverlays, top = 8, right = 8 
           <Tooltip
             title="Map layers"
             disableInteractive
-            TransitionProps={{ timeout: { enter: 225, exit: 0 } }}
+            slotProps={{ transition: { timeout: { enter: 225, exit: 0 } } }}
           >
             <IconButton
               size="small"
